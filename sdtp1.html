@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garfield i guess idk</title>
+    <style>
+        
+        body {
+            background-color: #f5f5dc; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #5d5b59;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: center;
+            border: 4px solid #f2e9e4; /* Pastel border */
+            width: 300px;
+        }
+
+        h2 {
+            margin-bottom: 1.5rem;
+            color: #d4a373; /* Soft pastel orange-brown */
+        }
+
+        select {
+            padding: 10px;
+            width: 100%;
+            border-radius: 10px;
+            border: 2px solid #e9edc9; /* Pastel green */
+            background-color: #fefae0;
+            font-size: 1rem;
+            color: #555;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .image-display {
+            margin-top: 2rem;
+            width: 200px;
+            height: 200px;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Pick!</h2>
+        
+        <select id="characterSelector">
+            <option value="none">Choose a character...</option>
+            <option value="garfield">Garfield</option>
+            <option value="odie">Odie</option>
+            <option value="nermal">Nermal</option>
+            <option value="pooky">Pooky</option>
+            <option value="jon">Jon</option>
+        </select>
+
+        <div class="image-display">
+            <img id="charImg" src="https://placehold.co/200x200?text=?" alt="Character Image">
+        </div>
+    </div>
+
+    <script>        
+        const selector = document.getElementById('characterSelector');
+        const imgDisplay = document.getElementById('charImg');
+
+        
+        const imageSources = {
+            "none": "https://pngtree.com/so/cartoon-thinking",
+            "garfield": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReOk0txnfyGmKotv1buqV19EuvT-e1Ru_ZdQ&s",
+            "odie": "https://helloartsy.com/wp-content/uploads/kids/classic-cartoons/how-to-draw-odie/how-to-draw-odie-step-9.jpg",
+            "nermal": "https://static.wikia.nocookie.net/garfield/images/f/fb/NermalCharacter.jpg/revision/latest/scale-to-width/360?cb=20200210202040",
+            "pooky": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtGAy4dzhU2DiaU-WZZ3J7FUR6IDycKRw11w&s",
+            "jon": "https://i.pinimg.com/474x/62/d6/cb/62d6cb0f8eb72005ace1c541cceb0db6.jpg"
+        };
+
+        selector.addEventListener('change', (e) => {
+            const selectedValue = e.target.value;
+            imgDisplay.src = imageSources[selectedValue];
+            
+            // Adding a tiny "pop" animation when changing
+            imgDisplay.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                imgDisplay.style.transform = 'scale(1)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
